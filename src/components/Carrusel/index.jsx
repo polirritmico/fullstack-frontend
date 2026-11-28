@@ -4,7 +4,7 @@ import Carousel from "react-bootstrap/Carousel";
 function Carrusel({
   children,
   intervalMs = 3000,
-  className = "mb-4 rounded-4 overflow-hidden",
+  className = "mb-4 rounded-4 overflow-hidden carousel-control-contrast",
   prevLabel = "Anterior",
   nextLabel = "Siguiente",
 }) {
