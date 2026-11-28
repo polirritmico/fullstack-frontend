@@ -16,7 +16,6 @@ body {
   color: var(--jk-color-dark);
   font-family: var(--jk-font-body);
   line-height: 1.5;
-  min-height: 100vh;
 }
 
 #root {

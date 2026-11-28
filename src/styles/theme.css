@@ -40,6 +40,12 @@
   --bs-heading-font-weight: 700;
 }
 
+.bg-cover-center {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 .btn-primary {
   --bs-btn-bg: var(--jk-color-primary);
   --bs-btn-border-color: var(--jk-color-primary);
@@ -154,4 +160,8 @@
     var(--jk-color-secondary),
     black 20%
   );
+}
+
+.article-auto-pos-h > article:nth-of-type(even) {
+  flex-direction: row-reverse;
 }
