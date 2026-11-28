@@ -32,7 +32,7 @@ const compra = {
     {
       id: 3,
       nombre: "Snacks Naturales",
-      imagen: "/img/snacks-naturales.png",
+      imagen: "/img/productos/snacks-naturales.png",
       precio: 8990,
       cantidad: 2,
     },

@@ -8,7 +8,7 @@ const producto = {
   nombre: "Alimento Perro Adulto",
   descripcion: "Alimento balanceado para perros adultos.",
   precio: 29990,
-  imagen: "/img/comida-perro.png",
+  imagen: "/img/productos/comida-perro.png",
 };
 
 describe("ProductCard", () => {

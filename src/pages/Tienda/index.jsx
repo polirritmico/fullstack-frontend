@@ -81,9 +81,9 @@ function Tienda() {
   return (
     <section className="container py-5">
       <Carrusel>
-        <img src="/img/Banner_oferta_1.png" alt="Promoción de la tienda 1" />
-        <img src="/img/Banner_oferta_2.png" alt="Promoción de la tienda 2" />
-        <img src="/img/Banner_oferta_3.png" alt="Promoción de la tienda 3" />
+        <img src="/img/banners/oferta_alimentos.png" alt="Oferta alimentos" />
+        <img src="/img/banners/oferta_aventuras.png" alt="Oferta aventuras" />
+        <img src="/img/banners/oferta_accesorios.png" alt="Oferta accesorios" />
       </Carrusel>
 
       <div className="mb-4">

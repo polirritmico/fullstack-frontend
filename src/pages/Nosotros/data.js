@@ -15,7 +15,7 @@ export const contenido = {
             comercio con el compromiso por el bienestar animal.`,
   ],
   foto: {
-    imagen: "/img/pexels-helenalopes-7980680.jpg",
+    imagen: "/img/generales/gatos-comiendo.jpg",
     caption: "Siempre por ellos ♥",
   },
 };

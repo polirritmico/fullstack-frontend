@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap");
 
 .nosotros-bg {
-  background-image: url("/img/fondo-historia.jpg");
+  background-image: url("img/nosotros/background.jpg");
   background-size: cover;
   background-position: center 33%;
   background-repeat: no-repeat;

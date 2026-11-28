@@ -15,7 +15,7 @@ const producto = {
   precio: 29990,
   categoriaId: 1,
   categoria: "Alimentos",
-  imagen: "/img/comida-perro.png",
+  imagen: "/img/productos/comida-perro.png",
   descripcion: "Alimento seco balanceado para perros adultos.",
   caracteristicas: "Formato seco para perros adultos.",
   activo: true,

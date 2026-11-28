@@ -9,7 +9,7 @@ const producto = {
   id: 1,
   nombre: "Alimento Perro Adulto",
   precio: 29990,
-  imagen: "/img/comida-perro.png",
+  imagen: "/img/productos/comida-perro.png",
   cantidad: 1,
 };
 

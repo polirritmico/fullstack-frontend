@@ -8,8 +8,8 @@ function MainPageSections() {
           <PageCard
             title="Veterinaria"
             to="/clinica"
-            alt="Veterinarios atendiendo a un gato"
-            img="img/pexels-helenalopes-7980680.jpg"
+            alt="Veterinario cuidando un gato mientras come"
+            img="img/generales/gatos-comiendo.jpg"
           >
             Agenda tu hora con nuestros veterinarios y conoce nuestros servicios
             de salud animal.
@@ -18,8 +18,8 @@ function MainPageSections() {
           <PageCard
             title="Tienda"
             to="/tienda"
-            alt="Varios gatos comiendo juntos"
-            img="img/pexels-1433506698-34667593.jpg"
+            alt="Varios gatos comiendo juntos en una escalera"
+            img="img/generales/gatos-escalera.jpg"
           >
             Conoce nuestra tienda virtual con envíos disponibles a lo largo de
             todo Chile.

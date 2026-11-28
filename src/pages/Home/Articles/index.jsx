@@ -3,7 +3,10 @@ import Article from "@/components/Article";
 function Articles() {
   return (
     <section className="container d-flex flex-column py-5 gap-5 article-auto-pos-h">
-      <Article img="img/comida.jpg" alt="Perro esperando por su comida">
+      <Article
+        img="img/articulos/comida.jpg"
+        alt="Perro esperando por su comida"
+      >
         <h2>La mejor nutrición y accesorios para tu animal</h2>
         <p>
           En nuestra Clínica jKiltro, estamos convencidos de que la salud de tu
@@ -27,7 +30,7 @@ function Articles() {
       </Article>
 
       <Article
-        img="img/doctor.jpg"
+        img="img/articulos/doctor.jpg"
         alt="Veterinario diagnosticando a un perro junto a su dueña."
       >
         <h2>Talento médico y calidad de atención</h2>

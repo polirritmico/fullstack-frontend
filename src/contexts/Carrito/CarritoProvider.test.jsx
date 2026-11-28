@@ -14,7 +14,7 @@ const producto = {
   id: 1,
   nombre: "Alimento Perro Adulto",
   precio: 29990,
-  imagen: "/img/comida-perro.png",
+  imagen: "/img/productos/comida-perro.png",
 };
 
 describe("CarritoProvider", () => {
@@ -64,7 +64,7 @@ describe("CarritoProvider", () => {
       id: 2,
       nombre: "Alimento Gato Adulto",
       precio: 24990,
-      imagen: "/img/comida-gato.png",
+      imagen: "/img/productos/comida-gato.png",
     };
 
     const { result } = renderHook(() => useContext(CarritoContext), {
