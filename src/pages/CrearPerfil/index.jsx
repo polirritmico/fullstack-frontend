@@ -61,13 +61,23 @@ function CrearPerfil() {
     const telefono = datos.get("telefono").trim();
     const correo = datos.get("correo").trim().toLowerCase();
 
+    if (!nombre || nombre.length < 3) {
+      setError("Ingresa tu nombre, con un mínimo de 2 caracteres.");
+      return;
+    }
+
     if (!nombre || nombre.length > 50) {
       setError("Ingresa tu nombre, con un máximo de 50 caracteres.");
       return;
     }
 
     if (!apellido || apellido.length > 100) {
-      setError("Ingresa tus apellidos, con un máximo de 100 caracteres.");
+      setError("Ingresa tu apellido, con un máximo de 100 caracteres.");
+      return;
+    }
+
+    if (!apellido || apellido.length < 3) {
+      setError("Ingresa tu apellido, con un mínimo de 2 caracteres.");
       return;
     }
 
