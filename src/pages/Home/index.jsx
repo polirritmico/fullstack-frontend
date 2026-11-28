@@ -3,6 +3,7 @@ import QuoteItem from "./QuoteItem";
 
 import "@/styles/legacy.css";
 import "@/styles/shared/home.css";
+import Article from "@/components/Article";
 
 function Home() {
   return (
@@ -46,64 +47,56 @@ function Home() {
         </QuoteItem>
       </section>
 
-      {/*  <!-- SEPARADOR -->
-      <!-- Limpié los div mal cerrados y los puntos y comas sueltos --> */}
-      <div className="col-4 mx-auto my-4"></div>
+      <section className="container d-flex flex-column py-5 gap-5 article-auto-pos-h">
+        <Article img="img/comida.jpg" alt="Perro esperando por su comida">
+          <h2>La mejor nutrición y accesorios para tu animal</h2>
+          <p>
+            En nuestra Clínica jKiltro, estamos convencidos de que la salud de
+            tu compañero de cuatro patas comienza por su plato. Por eso, hemos
+            seleccionado cuidadosamente una tienda con los mejores alimentos y
+            artículos del mercado, pensando siempre en sus necesidades
+            específicas.
+          </p>
 
-      {/* <!-- SECCIÓN 2: VETERINARIOS Y TALENTO --> */}
-      <section className="container py-5 seccion-cards border border-1 border-light-subtle">
-        <div className="row px-5">
-          <div className="col-5">
-            <img
-              className="img-fluid mx-auto d-block rounded-4"
-              alt="500x500"
-              src="img/doctor.jpg"
-            />
-          </div>
+          <p>
+            Trabajamos con marcas de nutrición premium que garantizan un aporte
+            equilibrado, mejorando su pelaje, su digestión y su energía diaria.
+            Además, sabemos que el bienestar no es solo salud física, sino
+            también mental. En nuestra sección de accesorios, encontrarás desde
+            juguetes interactivos que estimulan su inteligencia, hasta camas
+            ergonómicas para un descanso reparador y accesorios de paseo
+            seguros. Cada producto que ofrecemos ha sido revisado y aprobado por
+            nuestros especialistas, asegurando que te lleves a casa solo lo
+            mejor. ¡Ven a descubrir todo lo que tenemos para mimar a tu animal!
+          </p>
+        </Article>
 
-          <div className="col-7">
-            <h2 className="texto-fuerte display-6 text-center">
-              Talento médico y calidad de atención
-            </h2>
+        <Article
+          img="img/doctor.jpg"
+          alt="Veterinario diagnosticando a un perro junto a su dueña."
+        >
+          <h2>Talento médico y calidad de atención</h2>
 
-            <p className="texto-normal mt-3">
-              Nuestro mayor orgullo en Clínica jKiltro es el increíble talento
-              humano que nos respalda. Contamos con un equipo de médicos
-              veterinarios apasionados y altamente capacitados, cuya vocación
-              principal es el amor y respeto por cada animal que cruza nuestras
-              puertas.
-            </p>
+          <p>
+            Nuestro mayor orgullo en Clínica jKiltro es el increíble talento
+            humano que nos respalda. Contamos con un equipo de médicos
+            veterinarios apasionados y altamente capacitados, cuya vocación
+            principal es el amor y respeto por cada animal que cruza nuestras
+            puertas.
+          </p>
 
-            {/*  <!-- AGREGADO: Nuevo contenedor oculto, esta vez con id="articuloVeterinarios" --> */}
-            <div className="collapse" id="articuloVeterinarios">
-              <p className="texto-normal mt-2">
-                Entendemos que traer a tu mascota a la clínica puede generar
-                estrés, por lo que nuestros doctores se esfuerzan en brindar una
-                atención empática, paciente y cercana. Se toman el tiempo
-                necesario para escuchar tus dudas y examinar a tu compañero con
-                la mayor delicadeza. Además, nuestro equipo está en constante
-                actualización médica para ofrecer diagnósticos precisos y
-                tratamientos de vanguardia. Desde chequeos preventivos hasta
-                casos más complejos, trabajamos en conjunto para garantizar la
-                mejor calidad de vida para tu mascota.
-              </p>
-            </div>
-
-            <div className="d-grid gap-2 col-6 mx-auto mt-4">
-              {/* <!-- AGREGADO: El botón ahora apunta al id "articuloVeterinarios" --> */}
-              <button
-                className="btn btn-primary"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#articuloVeterinarios"
-                aria-expanded="false"
-                aria-controls="articuloVeterinarios"
-              >
-                Ver más
-              </button>
-            </div>
-          </div>
-        </div>
+          <p>
+            Entendemos que traer a tu mascota a la clínica puede generar estrés,
+            por lo que nuestros doctores se esfuerzan en brindar una atención
+            empática, paciente y cercana. Se toman el tiempo necesario para
+            escuchar tus dudas y examinar a tu compañero con la mayor
+            delicadeza. Además, nuestro equipo está en constante actualización
+            médica para ofrecer diagnósticos precisos y tratamientos de
+            vanguardia. Desde chequeos preventivos hasta casos más complejos,
+            trabajamos en conjunto para garantizar la mejor calidad de vida para
+            tu mascota.
+          </p>
+        </Article>
       </section>
 
       {/*<!-- SEPARADOR -->*/}
