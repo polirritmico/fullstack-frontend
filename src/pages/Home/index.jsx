@@ -4,6 +4,7 @@ import QuoteItem from "./QuoteItem";
 import "@/styles/legacy.css";
 import "@/styles/shared/home.css";
 import Article from "@/components/Article";
+import Carrusel from "@/components/Carrusel";
 
 function Home() {
   return (
@@ -99,67 +100,12 @@ function Home() {
         </Article>
       </section>
 
-      {/*<!-- SEPARADOR -->*/}
-      <div className="col-4 mx-auto my-5"></div>
-
       <section className="container" id="banners">
-        <div className="row justify-content-center p-5">
-          <div className="col-10">
-            <div
-              id="carouselExampleAutoplaying"
-              className="carousel slide"
-              data-bs-ride="carousel"
-            >
-              <div className="carousel-inner">
-                <div className="carousel-item active">
-                  <img
-                    src="img/bannerUno.jpg"
-                    className="d-block w-100"
-                    alt="..."
-                  />
-                </div>
-                <div className="carousel-item">
-                  <img
-                    src="img/bannerDos.png"
-                    className="d-block w-100"
-                    alt="..."
-                  />
-                </div>
-                <div className="carousel-item">
-                  <img
-                    src="img/bannerTres.png"
-                    className="d-block w-100"
-                    alt="..."
-                  />
-                </div>
-              </div>
-              <button
-                className="carousel-control-prev"
-                type="button"
-                data-bs-target="#carouselExampleAutoplaying"
-                data-bs-slide="prev"
-              >
-                <span
-                  className="carousel-control-prev-icon"
-                  aria-hidden="true"
-                ></span>
-                <span className="visually-hidden">Previous</span>
-              </button>
-              <button
-                className="carousel-control-next"
-                type="button"
-                data-bs-target="#carouselExampleAutoplaying"
-                data-bs-slide="next"
-              >
-                <span
-                  className="carousel-control-next-icon"
-                  aria-hidden="true"
-                ></span>
-                <span className="visually-hidden">Next</span>
-              </button>
-            </div>
-          </div>
-        </div>
+        <Carrusel intervalMs={5000}>
+          <img src="img/bannerUno.jpg" alt="¿Quiénes somos?" />
+          <img src="img/bannerDos.png" alt="Conecta con jKiltro" />
+          <img src="img/bannerTres.png" alt="¡Muchas gracias!" />
+        </Carrusel>
       </section>
     </main>
   );
