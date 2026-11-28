@@ -1,12 +1,13 @@
-import { Link } from "react-router";
 import PageCard from "@/components/PageCard";
+import QuoteItem from "./QuoteItem";
 
 import "@/styles/legacy.css";
+import "@/styles/shared/home.css";
 
 function Home() {
   return (
-    <main className="bg-secondary">
-      <section className="seccion-cards py-5">
+    <main className="d-flex flex-column gap-5 py-5">
+      <section className="seccion-cards">
         <div className="container">
           <div className="row justify-content-center">
             <PageCard
@@ -25,108 +26,24 @@ function Home() {
               alt="Varios gatos comiendo juntos"
               img="img/pexels-1433506698-34667593.jpg"
             >
-              Conoce nuestras tiendas a lo largo de Chile
+              Conoce nuestra tienda virtual con envíos disponibles a lo largo de
+              todo Chile.
             </PageCard>
           </div>
         </div>
       </section>
 
-      <div className="container fondo-para-citas rounded-4">
-        <div className="row pt-5">
-          <div className="col-12 mb-3 mt-5">
-            <figure className="text-center">
-              <blockquote className="blockquote mt-5">
-                <p className="texto-normal text-dark text-center fs-5 fst-italic">
-                  “Contamos con un equipo de profesionales comprometidos <br />
-                  con entregar una atención cercana y de calidad.”
-                </p>
-              </blockquote>
+      <section className="container fondo-para-citas">
+        <QuoteItem author="Dr. Nicolás Herrera" role="Veterinario" isFirst>
+          Contamos con un equipo de profesionales comprometidos <br />
+          con entregar una atención cercana y de calidad.
+        </QuoteItem>
 
-              <figcaption className="blockquote texto-fuerte text-black fs-4 text-center mx-auto p-2">
-                — Dr. Nicolás Herrera,
-                <cite title="Source Title"> Veterinario —</cite>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-        <div className="row">
-          <div className="col-12 mb-3">
-            <figure className="text-center">
-              <blockquote className="blockquote mt-5">
-                <p className="texto-normal text-dark text-center fs-5 fst-italic">
-                  “He encontrado productos de muy buena calidad <br />
-                  y una atención excelente. La tienda tiene variedad <br />
-                  para mis mascotas.”
-                </p>
-              </blockquote>
-
-              <figcaption className="blockquote texto-fuerte text-black fs-4 text-center mx-auto p-2">
-                — Carolina Martínez,
-                <cite title="Source Title"> Cliente —</cite>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-
-      {/* <!-- SECCIÓN 1: TIENDA Y ALIMENTOS --> */}
-
-      <section className="container py-5 seccion-cards border border-1 border-light-subtle bg-light rounded-3">
-        <div className="row px-5">
-          <div className="col-7">
-            {/*<!-- use dipslay 6 para tamaño-->*/}
-
-            <h2 className="texto-fuerte display-6 text-center">
-              La mejor nutrición y accesorios para tu animal
-            </h2>
-
-            {/*  <!-- articulo 1 --> */}
-            <p className="texto-normal mt-3">
-              En nuestra Clínica jKiltro, estamos convencidos de que la salud de
-              tu compañero de cuatro patas comienza por su plato. Por eso, hemos
-              seleccionado cuidadosamente una tienda con los mejores alimentos y
-              artículos del mercado, pensando siempre en sus necesidades
-              específicas.
-            </p>
-
-            {/*     <!-- me faltaba el colapse para poder hacerlo como foro, averiguando pude hacerlo bien y el id--> */}
-            <div className="collapse" id="articuloTienda">
-              <p className="texto-normal mt-2">
-                Trabajamos con marcas de nutrición premium que garantizan un
-                aporte equilibrado, mejorando su pelaje, su digestión y su
-                energía diaria. Además, sabemos que el bienestar no es solo
-                salud física, sino también mental. En nuestra sección de
-                accesorios, encontrarás desde juguetes interactivos que
-                estimulan su inteligencia, hasta camas ergonómicas para un
-                descanso reparador y accesorios de paseo seguros. Cada producto
-                que ofrecemos ha sido revisado y aprobado por nuestros
-                especialistas, asegurando que te lleves a casa solo lo mejor.
-                ¡Ven a descubrir todo lo que tenemos para mimar a tu animal!
-              </p>
-            </div>
-
-            <div className="d-grid gap-2 col-6 mx-auto mt-4">
-              {/* <!-- AGREGADO: Los atributos data-bs-toggle y data-bs-target conectan el botón con el id "articuloTienda" --> */}
-              <button
-                className="btn btn-primary"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#articuloTienda"
-                aria-expanded="false"
-                aria-controls="articuloTienda"
-              >
-                Ver más
-              </button>
-            </div>
-          </div>
-          <div className="col-5">
-            <img
-              className="img-fluid mx-auto d-block rounded-4"
-              alt="500x500"
-              src="img/comida.jpg"
-            />
-          </div>
-        </div>
+        <QuoteItem author="Carolina Martínez" role="Cliente">
+          He encontrado productos de muy buena calidad <br />
+          y una atención excelente. La tienda tiene variedad <br />
+          para mis mascotas.
+        </QuoteItem>
       </section>
 
       {/*  <!-- SEPARADOR -->
