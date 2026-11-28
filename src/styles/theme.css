@@ -165,3 +165,8 @@
 .article-auto-pos-h > article:nth-of-type(even) {
   flex-direction: row-reverse;
 }
+
+.carousel-item > img {
+  display: block;
+  width: 100%;
+}
