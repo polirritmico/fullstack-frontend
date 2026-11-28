@@ -4,7 +4,11 @@ function PageCard({ title, to, img, children, alt, btnText = "Ingresar" }) {
   return (
     <div className="col-12 col-lg-5 col-xl-4 mb-4">
       <div className="card shadow h-100 rounded-10p">
-        <img src={img} className="card-img-top card-img-top-css" alt={alt} />
+        <img
+          src={img}
+          className="card-img-top card-img-top-css object-fit-cover"
+          alt={alt}
+        />
 
         <div className="card-body d-flex flex-column align-items-center">
           <h1 className="card-title texto-fuerte">{title}</h1>

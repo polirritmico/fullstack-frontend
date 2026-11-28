@@ -1,7 +1,5 @@
 import { Children, useState } from "react";
 
-import "@/styles/legacy.css";
-
 let counter = 0;
 
 function Article({ children, img, alt, btnText = "Ver más" }) {
@@ -20,7 +18,7 @@ function Article({ children, img, alt, btnText = "Ver más" }) {
 
         <div className="collapse" id={articleId}>
           {extraContent.map((text, idx) => (
-            <p key={`${articleId}-${idx}`} className="texto-normal mt-2">
+            <p key={`${articleId}-${idx}`} className="mt-2">
               {text.props.children}
             </p>
           ))}
