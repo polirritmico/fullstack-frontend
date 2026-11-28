@@ -16,9 +16,9 @@ function Home() {
 
       <section className="container" id="banners">
         <Carrusel intervalMs={5000}>
-          <img src="img/banners/nosotros.jpg" alt="¿Quiénes somos?" />
-          <img src="img/banners/conecta.png" alt="Conecta con jKiltro" />
-          <img src="img/banners/gracias.png" alt="¡Muchas gracias!" />
+          <img src="/img/banners/nosotros.jpg" alt="¿Quiénes somos?" />
+          <img src="/img/banners/conecta.png" alt="Conecta con jKiltro" />
+          <img src="/img/banners/gracias.png" alt="¡Muchas gracias!" />
         </Carrusel>
       </section>
     </main>

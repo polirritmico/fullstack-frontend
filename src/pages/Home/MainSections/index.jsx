@@ -9,7 +9,7 @@ function MainPageSections() {
             title="Veterinaria"
             to="/clinica"
             alt="Veterinario cuidando un gato mientras come"
-            img="img/generales/gatos-comiendo.jpg"
+            img="/img/generales/gatos-comiendo.jpg"
           >
             Agenda tu hora con nuestros veterinarios y conoce nuestros servicios
             de salud animal.
@@ -19,7 +19,7 @@ function MainPageSections() {
             title="Tienda"
             to="/tienda"
             alt="Varios gatos comiendo juntos en una escalera"
-            img="img/generales/gatos-escalera.jpg"
+            img="/img/generales/gatos-escalera.jpg"
           >
             Conoce nuestra tienda virtual con envíos disponibles a lo largo de
             todo Chile.
