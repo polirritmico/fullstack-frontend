@@ -3,6 +3,7 @@ import Article from "@/components/Article";
 function Articles() {
   return (
     <section className="container d-flex flex-column py-5 gap-5 article-auto-pos-h">
+      <hr />
       <Article
         img="/img/articulos/comida.jpg"
         alt="Perro esperando por su comida"
@@ -29,6 +30,8 @@ function Articles() {
         </p>
       </Article>
 
+      <hr />
+
       <Article
         img="/img/articulos/doctor.jpg"
         alt="Veterinario diagnosticando a un perro junto a su dueña."
@@ -54,6 +57,8 @@ function Articles() {
           para garantizar la mejor calidad de vida para tu mascota.
         </p>
       </Article>
+
+      <hr />
     </section>
   );
 }
