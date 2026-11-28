@@ -1,17 +1,24 @@
-function QuoteItem({ children, author, role, isFirst }) {
+function QuoteItem({ children, author, role, avatar }) {
   return (
-    <div className={`row ${isFirst ? "pt-5" : ""}`}>
-      <div className={`col-12 mb-3 ${isFirst ? "mt-5" : ""}`}>
-        <figure className="text-center">
-          <blockquote className="blockquote mt-5">
-            <p className="text-center fs-5 fst-italic text-black">
-              “{children}”
-            </p>
-          </blockquote>
+    <div className="row justify-content-center mb-4">
+      <div className="col-12 col-md-10 col-lg-7">
+        <figure className="card cita-card mb-0">
+          <div className="card-body p-4 d-flex flex-column flex-sm-row align-items-center gap-4">
+            {avatar && (
+              <img src={avatar} alt={author} className="cita-avatar" />
+            )}
 
-          <figcaption className="blockquote fw-bold text-black fs-4 text-center mx-auto p-2">
-            — {author}, <cite title={role}>{role} —</cite>
-          </figcaption>
+            <div>
+              <blockquote className="blockquote fs-6 fst-italic text-dark mb-3">
+                <p className="mb-0">“{children}”</p>
+              </blockquote>
+
+              <figcaption className="mb-0">
+                <span className="cita-author">{author}</span>
+                {role && <small className="text-muted">{role}</small>}
+              </figcaption>
+            </div>
+          </div>
         </figure>
       </div>
     </div>

@@ -1,16 +1,3 @@
-.fondo-para-citas {
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--jk-color-light) 70%, transparent),
-      color-mix(in srgb, var(--jk-color-light) 70%, transparent)
-    ),
-    url("/img/fondo-historia.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  min-height: 75vh;
-}
-
 .carousel-item > img {
   display: block;
   width: 100%;
@@ -22,4 +9,38 @@
   border-radius: 50%;
   padding: 1.2rem;
   background-size: 60%;
+}
+
+.testimonio-bg {
+  background-image: url("/img/nosotros/background.jpg");
+  min-height: 75vh;
+  border-radius: 2%;
+}
+
+.cita-card {
+  --bs-card-bg: color-mix(in srgb, var(--jk-color-light) 75%, transparent);
+  background-color: var(--bs-card-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 0;
+  border-radius: var(--bs-border-radius-xl);
+  box-shadow: var(--bs-box-shadow-sm);
+}
+
+.cita-avatar {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid var(--bs-info);
+  flex-shrink: 0;
+}
+
+.cita-author {
+  display: block;
+  font-family: var(--jk-font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--jk-color-dark);
 }
