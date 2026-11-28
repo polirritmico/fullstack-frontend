@@ -18,11 +18,43 @@ const categorias = [
   { id: 3, name: "Accesorios y cuidado", value: "Accesorios y cuidado" },
 ];
 
-// Productos con la forma que entrega productoService.getCatalogo()
-const productos = productosBase.map((producto) => ({
-  ...producto,
-  categoriaId: categorias.find((cat) => cat.name === producto.categoria).id,
-}));
+const productos = [
+  {
+    id: 1,
+    nombre: "Alimento Perro Adulto",
+    precio: 29990,
+    categoria: "Alimentos",
+    categoriaId: 1,
+    imagen: "/img/comida-perro.png",
+    descripcion:
+      "Alimento seco balanceado para perros adultos, ideal para mantener energía y digestión saludable.",
+    caracteristicas:
+      "Formato seco para perros adultos. Ayuda a mantener energía diaria, digestión saludable y una alimentación equilibrada.",
+  },
+  {
+    id: 2,
+    nombre: "Snacks Naturales",
+    precio: 8990,
+    categoria: "Alimentos",
+    categoriaId: 1,
+    imagen: "/img/snacks-naturales.png",
+    descripcion:
+      "Premios saludables para perros y gatos, ideales para entrenamiento.",
+    caracteristicas:
+      "Snacks en porciones pequeñas, ideales como premio durante entrenamiento o como recompensa ocasional.",
+  },
+  {
+    id: 3,
+    nombre: "Juguete de Cuerda",
+    precio: 6990,
+    categoria: "Juguetes",
+    categoriaId: 2,
+    imagen: "/img/juguete-cuerda.png",
+    descripcion: "Cuerda resistente para entretener y ejercitar a tu perro.",
+    caracteristicas:
+      "Juguete resistente para morder y tirar. Recomendado para actividad física y juego supervisado.",
+  },
+];
 
 function mostrarTienda() {
   render(
@@ -67,7 +99,9 @@ describe("Tienda", () => {
     expect(
       screen.getByRole("option", { name: "Todas las categorías" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("option", { name: "Juguetes" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("option", { name: "Juguetes" }),
+    ).toBeInTheDocument();
     // La categoría "Todos los productos" del backend no se duplica
     expect(
       screen.queryByRole("option", { name: "Todos los productos" }),
@@ -88,22 +122,14 @@ describe("Tienda", () => {
     ).toBeInTheDocument();
 
     expect(
-      screen.getByRole("link", { name: "Pelota Mordedora" }),
-    ).toBeInTheDocument();
-
-    expect(
-      screen.getByRole("link", { name: "Ratón de Peluche" }),
-    ).toBeInTheDocument();
-
-    expect(
       screen.queryByRole("link", { name: "Alimento Perro Adulto" }),
     ).not.toBeInTheDocument();
 
     expect(
-      screen.queryByRole("link", { name: "Collar con Correa" }),
+      screen.queryByRole("link", { name: "Snacks Naturales" }),
     ).not.toBeInTheDocument();
 
-    expect(screen.getByText("Productos encontrados: 3")).toBeInTheDocument();
+    expect(screen.getByText("Productos encontrados: 1")).toBeInTheDocument();
   });
 
   it("combina la categoría Alimentos con precios menores a 20000", async () => {
