@@ -1,12 +1,13 @@
 import { useCallback, useContext, useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import Loading from "@/components/Loading";
-import SinConexion from "@/pages/Errores/SinConexion";
-import productoService from "@/services/productoService";
+
 import { CarritoContext } from "@/contexts/Carrito/CarritoContext";
 import { stockMaximo } from "@/contexts/Carrito/stock";
+import productoService from "@/services/productoService";
+import Loading from "@/components/Loading";
+import SinConexion from "@/pages/Errores/SinConexion";
 
-import "@/styles/legacy.css";
+import "@/styles/shared/tienda.css";
 
 function DetalleProducto() {
   const { id } = useParams();
@@ -15,7 +16,7 @@ function DetalleProducto() {
   const [producto, setProducto] = useState();
   const [errorConexion, setErrorConexion] = useState(false);
 
-  const cargarProducto = useCallback(() => {
+  const cargarProducto = useCallback(async () => {
     return productoService
       .getById(id)
       .then((respuesta) => {
@@ -113,7 +114,7 @@ function ContenidoProducto({ producto }) {
   }
 
   return (
-    <section className="detalle-producto py-5">
+    <section className="py-5">
       <div className="container">
         {/* NAVEGACIÓN */}
         <nav aria-label="breadcrumb" className="mb-4">
@@ -139,7 +140,7 @@ function ContenidoProducto({ producto }) {
               <img
                 src={producto.imagen}
                 alt={producto.nombre}
-                className="img-fluid detalle-producto__imagen"
+                className="w-100 object-fit-contain detalle-producto__imagen"
               />
             </div>
           </div>

@@ -1,0 +1,15 @@
+.detalle-producto__imagen {
+  height: 420px;
+}
+
+@media (max-width: 767.98px) {
+  .detalle-producto__imagen {
+    height: 300px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .detalle-producto__imagen {
+    height: 240px;
+  }
+}
