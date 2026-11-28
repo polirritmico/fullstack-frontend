@@ -169,4 +169,15 @@ describe("CrearPerfil tests", () => {
     );
     expect(authService.register).not.toHaveBeenCalled();
   });
+
+  it("deberia rechazar Nombre o Apellido de menos de 2 letras", () => {
+    const caseTest = { Nombre: "a", Apellido: "b" };
+
+    mostrarCrearPerfil();
+    completarFormulario(caseTest);
+
+    enviar();
+
+    expect(screen.getByRole("alert")).toBeVisible();
+  });
 });
