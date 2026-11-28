@@ -4,7 +4,6 @@ import { MemoryRouter } from "react-router";
 import Tienda from "./index";
 import CarritoProvider from "@/contexts/Carrito/CarritoProvider";
 import productoService from "@/services/productoService";
-import { productos as productosBase } from "@/data/productos";
 
 vi.mock("@/services/productoService", () => ({
   default: { getCatalogo: vi.fn(), getCategories: vi.fn() },

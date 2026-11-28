@@ -2,7 +2,7 @@ import FotoPolaroid from "@/components/FotoPolaroid";
 import JKiltroLogo from "@/components/JKiltroLogo";
 
 import "@/styles/shared/nosotros.css";
-import { contenido } from "./data";
+import { contenido } from "@/data/nosotros";
 
 function Nosotros() {
   return (
