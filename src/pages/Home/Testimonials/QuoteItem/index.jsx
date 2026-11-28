@@ -10,12 +10,12 @@ function QuoteItem({ children, author, role, avatar }) {
 
             <div>
               <blockquote className="blockquote fs-6 fst-italic text-dark mb-3">
-                <p className="mb-0">“{children}”</p>
+                <p className="mb-0 fs-5">“{children}”</p>
               </blockquote>
 
               <figcaption className="mb-0">
                 <span className="cita-author">{author}</span>
-                {role && <small className="text-muted">{role}</small>}
+                {role && <small className="text-muted fs-5">{role}</small>}
               </figcaption>
             </div>
           </div>

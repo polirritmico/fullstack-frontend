@@ -10,9 +10,7 @@ function Article({ children, img, alt, btnText = "Ver más" }) {
   return (
     <article className="row px-5 mt-5">
       <div className="col-7">
-        <h2 className="display-6 text-center mb-5">
-          {titleNode.props.children}
-        </h2>
+        <h2 className="text-center mb-5">{titleNode.props.children}</h2>
 
         <p className="texto-normal mt-3">{firstContent.props.children}</p>
 
@@ -42,6 +40,7 @@ function Article({ children, img, alt, btnText = "Ver más" }) {
           className="img-fluid mx-auto d-block rounded-4"
           alt={alt}
           src={img}
+          style={{ maxHeight: "500px" }}
         />
       </div>
     </article>

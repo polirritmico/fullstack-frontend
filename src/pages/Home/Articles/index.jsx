@@ -2,7 +2,7 @@ import Article from "@/components/Article";
 
 function Articles() {
   return (
-    <section className="container d-flex flex-column py-5 gap-5 article-auto-pos-h">
+    <section className="container d-flex flex-column py-5 gap-5 auto-alternate-h-pos">
       <hr />
       <Article
         img="/img/articulos/comida.jpg"
