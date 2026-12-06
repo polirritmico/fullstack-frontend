@@ -4,15 +4,16 @@ import { MemoryRouter } from "react-router";
 
 import MisCompras from ".";
 import { useAuth } from "@/contexts/Auth/AuthContext";
-import compraService from "@/services/compraService";
+import ImgPlaceholder from "@/assets/img-placeholder.svg";
+import ventaService from "@/services/ventaService";
 
 vi.mock("@/contexts/Auth/AuthContext", () => ({
   useAuth: vi.fn(),
 }));
 
-vi.mock("@/services/compraService", () => ({
+vi.mock("@/services/ventaService", () => ({
   default: {
-    obtenerCompras: vi.fn(),
+    getSalesByCustomer: vi.fn(),
   },
 }));
 
@@ -23,23 +24,22 @@ const usuario = {
   role: "Cliente",
 };
 
-const compra = {
-  id: "JK-001",
-  usuarioId: usuario.id,
-  fecha: "2026-10-25T12:00:00.000Z",
-  estado: "En preparación",
+const venta = {
+  id: "12",
+  fecha: "2026-06-23T21:04:00",
+  estado: "PENDING",
+  subtotal: 68970,
   productos: [
     {
-      id: 3,
-      nombre: "Snacks Naturales",
-      imagen: "/img/productos/snacks-naturales.png",
-      precio: 8990,
+      id: 31,
+      productId: 1,
+      nombre: "Alimento Perro Adulto",
+      sku: "AL-101",
       cantidad: 2,
+      precio: 29990,
+      imagen: "/img/productos/comida-perro.png",
     },
   ],
-  subtotal: 17980,
-  despacho: 2990,
-  total: 20970,
 };
 
 function mostrarCompras() {
@@ -54,73 +54,109 @@ describe("MisCompras tests", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     vi.mocked(useAuth).mockReturnValue({ user: usuario });
-    vi.mocked(compraService.obtenerCompras).mockReturnValue([]);
+    vi.mocked(ventaService.getSalesByCustomer).mockResolvedValue([]);
   });
 
-  it("debería mostrar un mensaje si no existen compras", () => {
+  it("debería mostrar un mensaje si no existen compras", async () => {
     const testCase = [];
     const expected = "Todavía no has realizado compras.";
 
-    vi.mocked(compraService.obtenerCompras).mockReturnValue(testCase);
+    vi.mocked(ventaService.getSalesByCustomer).mockResolvedValue(
+      testCase,
+    );
 
     mostrarCompras();
 
-    const output = screen.getByText(expected);
+    const output = await screen.findByText(expected);
 
     expect(output).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Ir a la tienda" }),
     ).toHaveAttribute("href", "/tienda");
-    expect(compraService.obtenerCompras).toHaveBeenCalledWith(usuario.id);
-  });
-
-  it("debería mostrar los productos del pedido", () => {
-    const testCase = [compra];
-    const expected = compra.productos[0].nombre;
-
-    vi.mocked(compraService.obtenerCompras).mockReturnValue(testCase);
-
-    mostrarCompras();
-
-    const output = screen.getByRole("heading", { name: expected });
-
-    expect(output).toBeInTheDocument();
-    expect(screen.getByText("Pedido #JK-001")).toBeInTheDocument();
-    expect(screen.getByText("Cantidad: 2")).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: expected })).toHaveAttribute(
-      "src",
-      compra.productos[0].imagen,
+    expect(ventaService.getSalesByCustomer).toHaveBeenCalledWith(
+      usuario.id,
     );
   });
 
-  it("debería mostrar solo los pedidos del estado seleccionado", () => {
-    const testCase = [
-      compra,
-      {
-        ...compra,
-        id: "JK-002",
-        estado: "Entregado",
-      },
-    ];
-    const expected = "Pedido #JK-002";
+  it("debería mostrar los productos del pedido", async () => {
+    const testCase = [venta];
+    const expected = testCase[0].productos[0].nombre;
 
-    vi.mocked(compraService.obtenerCompras).mockReturnValue(testCase);
+    vi.mocked(ventaService.getSalesByCustomer).mockResolvedValue(
+      testCase,
+    );
 
     mostrarCompras();
 
-    expect(screen.getByText("Pedido #JK-001")).toBeInTheDocument();
+    const output = await screen.findByRole("heading", { name: expected });
+
+    expect(output).toBeInTheDocument();
+    expect(screen.getByText("Pedido #12")).toBeInTheDocument();
+    expect(screen.getByText("Cantidad: 2")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: expected })).toHaveAttribute(
+      "src",
+      testCase[0].productos[0].imagen,
+    );
+  });
+
+  it("debería mostrar solo los pedidos del estado seleccionado", async () => {
+    const testCase = [venta, { ...venta, id: 13, estado: "PAID" }];
+    const expected = "Pedido #13";
+
+    vi.mocked(ventaService.getSalesByCustomer).mockResolvedValue(
+      testCase,
+    );
+
+    mostrarCompras();
+
+    expect(await screen.findByText("Pedido #12")).toBeInTheDocument();
     expect(screen.getByText(expected)).toBeInTheDocument();
 
     fireEvent.change(
       screen.getByRole("combobox", {
         name: "Filtrar pedidos por estado",
       }),
-      { target: { value: "Entregado" } },
+      { target: { value: "PAID" } },
     );
 
     const output = screen.getByText(expected);
 
     expect(output).toBeInTheDocument();
-    expect(screen.queryByText("Pedido #JK-001")).not.toBeInTheDocument();
+    expect(screen.queryByText("Pedido #12")).not.toBeInTheDocument();
+  });
+
+  it("debería mostrar el error de la API", async () => {
+    const testCase = {
+      response: { status: 500, data: "Error del servidor" },
+    };
+    const expected = "Error del servidor";
+
+    vi.mocked(ventaService.getSalesByCustomer).mockRejectedValue(
+      testCase,
+    );
+    mostrarCompras();
+    const output = await screen.findByRole("alert");
+
+    expect(output).toHaveTextContent(expected);
+  });
+
+  it("debería usar el placeholder cuando la imagen es nula", async () => {
+    const testCase = [
+      {
+        ...venta,
+        productos: [{ ...venta.productos[0], imagen: null }],
+      },
+    ];
+    const expected = ImgPlaceholder;
+
+    vi.mocked(ventaService.getSalesByCustomer).mockResolvedValue(
+      testCase,
+    );
+    mostrarCompras();
+    const output = await screen.findByRole("img", {
+      name: testCase[0].productos[0].nombre,
+    });
+
+    expect(output).toHaveAttribute("src", expected);
   });
 });

@@ -1,31 +1,77 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router";
 import { useAuth } from "@/contexts/Auth/AuthContext";
-import compraService from "@/services/compraService";
+import ImgPlaceholder from "@/assets/img-placeholder.svg";
+
+import ventaService from "@/services/ventaService";
+import { getApiErrorMessage } from "@/services/utils/apiError";
+
+const ESTADO_LABELS = {
+  PENDING: "Pendiente",
+  PAID: "Pagado",
+  CANCELLED: "Cancelado",
+  REFUNDED: "Reembolsado",
+};
+
+const ESTADO_BADGES = {
+  PENDING: "text-bg-warning",
+  PAID: "text-bg-success",
+  CANCELLED: "text-bg-danger",
+  REFUNDED: "text-bg-secondary",
+};
 
 function MisCompras() {
   const { user } = useAuth();
+  return <MisComprasContent key={user?.id ?? "guest"} user={user} />;
+}
+
+function MisComprasContent({ user }) {
   const location = useLocation();
+  const userId = user?.id;
 
   const [estado, setEstado] = useState("Todos");
+  const [compras, setCompras] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState("");
   const [mostrarExito, setMostrarExito] = useState(
     Boolean(location.state?.compraCreada),
   );
+
+  useEffect(() => {
+    if (!userId) {
+      return;
+    }
+
+    let activo = true;
+
+    ventaService
+      .getSalesByCustomer(userId)
+      .then((data) => {
+        if (activo) {
+          setCompras(Array.isArray(data) ? data : []);
+          setError("");
+        }
+      })
+      .catch((err) => {
+        if (activo) {
+          setError(getApiErrorMessage(err));
+        }
+      })
+      .finally(() => {
+        if (activo) {
+          setCargando(false);
+        }
+      });
+
+    return () => {
+      activo = false;
+    };
+  }, [userId]);
 
   if (!user) {
     return (
       <Navigate to="/login" state={{ from: "/tienda/mis-compras" }} replace />
     );
-  }
-
-  let compras = [];
-  let error = "";
-
-  try {
-    compras = compraService.obtenerCompras(user.id);
-  } catch {
-    error =
-      "No se pudo cargar tu historial de compras. Los datos guardados no se han eliminado.";
   }
 
   const comprasFiltradas = compras.filter(
@@ -43,6 +89,10 @@ function MisCompras() {
     });
   }
 
+  function calcularDespacho(subtotal) {
+    return subtotal >= 30_000 ? 0 : 2990;
+  }
+
   function formatearFecha(fecha) {
     return new Date(fecha).toLocaleDateString("es-CL", {
       day: "numeric",
@@ -52,11 +102,11 @@ function MisCompras() {
   }
 
   function colorEstado(estadoCompra) {
-    if (estadoCompra === "Entregado") return "text-bg-success";
-    if (estadoCompra === "En camino") return "text-bg-info";
-    if (estadoCompra === "Cancelado") return "text-bg-danger";
+    return ESTADO_BADGES[estadoCompra] ?? "text-bg-secondary";
+  }
 
-    return "text-bg-warning";
+  function etiquetaEstado(estadoCompra) {
+    return ESTADO_LABELS[estadoCompra] ?? estadoCompra;
   }
 
   return (
@@ -66,8 +116,7 @@ function MisCompras() {
 
         {mostrarExito && (
           <div className="alert alert-success alert-dismissible" role="status">
-            Tu compra simulada se registró correctamente. No se realizó ningún
-            cobro.
+            Tu compra se registró correctamente.
             <button
               className="btn-close"
               type="button"
@@ -147,7 +196,7 @@ function MisCompras() {
                 <h2 className="h3 mb-1">Mis compras</h2>
 
                 <p className="text-body-secondary mb-0">
-                  Pedidos simulados guardados en este navegador.
+                  Pedidos registrados en tu cuenta.
                 </p>
               </div>
 
@@ -163,15 +212,17 @@ function MisCompras() {
                   onChange={(event) => setEstado(event.target.value)}
                 >
                   <option value="Todos">Todos los pedidos</option>
-                  <option value="En preparación">En preparación</option>
-                  <option value="En camino">En camino</option>
-                  <option value="Entregado">Entregados</option>
-                  <option value="Cancelado">Cancelados</option>
+                  <option value="PENDING">Pendientes</option>
+                  <option value="PAID">Pagados</option>
+                  <option value="CANCELLED">Cancelados</option>
+                  <option value="REFUNDED">Reembolsados</option>
                 </select>
               </div>
             </div>
 
-            {error ? (
+            {cargando ? (
+              <p>Cargando historial de compras…</p>
+            ) : error ? (
               <div className="alert alert-danger" role="alert">
                 {error}
               </div>
@@ -188,84 +239,100 @@ function MisCompras() {
             ) : comprasFiltradas.length === 0 ? (
               <p>No hay compras con ese estado.</p>
             ) : (
-              comprasFiltradas.map((compra) => (
-                <article
-                  key={compra.id}
-                  className="card border-0 shadow-sm mb-4"
-                >
-                  <div className="card-header bg-white p-3">
-                    <div className="d-flex flex-column flex-sm-row justify-content-between gap-2">
-                      <div className="text-break">
-                        <strong>Pedido #{compra.id}</strong>
+              comprasFiltradas.map((compra) => {
+                const despacho = calcularDespacho(compra.subtotal);
 
-                        <p className="text-body-secondary small mb-0">
-                          Realizado el {formatearFecha(compra.fecha)}
-                        </p>
-                      </div>
+                return (
+                  <article
+                    key={compra.id}
+                    className="card border-0 shadow-sm mb-4"
+                  >
+                    <div className="card-header bg-white p-3">
+                      <div className="d-flex flex-column flex-sm-row justify-content-between gap-2">
+                        <div className="text-break">
+                          <strong>Pedido #{compra.id}</strong>
 
-                      <div>
-                        <span className={`badge ${colorEstado(compra.estado)}`}>
-                          {compra.estado}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="card-body">
-                    {compra.productos.map((producto) => (
-                      <div
-                        key={producto.id}
-                        className="d-flex align-items-center gap-3 border-bottom py-3"
-                      >
-                        <img
-                          src={producto.imagen}
-                          alt={producto.nombre}
-                          className="rounded-3 object-fit-contain flex-shrink-0"
-                          style={{ width: "80px", height: "80px" }}
-                        />
-
-                        <div>
-                          <h3 className="h6 mb-1">{producto.nombre}</h3>
-
-                          <p className="text-body-secondary mb-1">
-                            Cantidad: {producto.cantidad}
-                          </p>
-
-                          <p className="small mb-1">
-                            Precio unitario: {formatearPrecio(producto.precio)}
-                          </p>
-
-                          <p className="fw-bold mb-0">
-                            {formatearPrecio(
-                              producto.precio * producto.cantidad,
-                            )}
+                          <p className="text-body-secondary small mb-0">
+                            Realizado el {formatearFecha(compra.fecha)}
                           </p>
                         </div>
+
+                        <div>
+                          <span
+                            className={`badge ${colorEstado(compra.estado)}`}
+                          >
+                            {etiquetaEstado(compra.estado)}
+                          </span>
+                        </div>
                       </div>
-                    ))}
-                  </div>
-
-                  <div className="card-footer bg-white p-3">
-                    <div className="d-flex justify-content-between mb-2">
-                      <span>Subtotal</span>
-                      <span>{formatearPrecio(compra.subtotal)}</span>
                     </div>
 
-                    <div className="d-flex justify-content-between mb-2">
-                      <span>Despacho</span>
-                      <span>{formatearPrecio(compra.despacho)}</span>
+                    <div className="card-body">
+                      {compra.productos.map((producto) => (
+                        <div
+                          key={producto.id}
+                          className="d-flex align-items-center gap-3 border-bottom py-3"
+                        >
+                          <img
+                            src={producto.imagen ?? ImgPlaceholder}
+                            alt={producto.nombre}
+                            className="rounded-3 object-fit-contain flex-shrink-0"
+                            style={{ width: "80px", height: "80px" }}
+                          />
+
+                          <div>
+                            <h3 className="h6 mb-1">{producto.nombre}</h3>
+
+                            <p className="text-body-secondary mb-1">
+                              SKU: {producto.sku}
+                            </p>
+
+                            <p className="text-body-secondary mb-1">
+                              Cantidad: {producto.cantidad}
+                            </p>
+
+                            <p className="small mb-1">
+                              Precio unitario:{" "}
+                              {formatearPrecio(producto.precio)}
+                            </p>
+
+                            <p className="fw-bold mb-0">
+                              {formatearPrecio(
+                                producto.precio * producto.cantidad,
+                              )}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
                     </div>
 
-                    <div className="d-flex justify-content-between align-items-center">
-                      <strong>Total</strong>
+                    <div className="card-footer bg-white p-3">
+                      <div className="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span>
+                        <span>{formatearPrecio(compra.subtotal)}</span>
+                      </div>
 
-                      <strong className="fs-5">
-                        {formatearPrecio(compra.total)}
-                      </strong>
+                      <div className="d-flex justify-content-between mb-2">
+                        <span>Despacho (referencial)</span>
+                        <span>{formatearPrecio(despacho)}</span>
+                      </div>
+
+                      <div className="d-flex justify-content-between align-items-center">
+                        <strong>Total</strong>
+
+                        <strong className="fs-5">
+                          {formatearPrecio(compra.subtotal + despacho)}
+                        </strong>
+                      </div>
+
+                      <p className="small text-body-secondary mt-2 mb-0">
+                        Los costos de despacho se cobran por separado y no forma
+                        parte del pedido registrado.
+                      </p>
                     </div>
-                  </div>
-                </article>
-              ))
+                  </article>
+                );
+              })
             )}
           </div>
         </div>
