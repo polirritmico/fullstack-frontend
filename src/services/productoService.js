@@ -1,5 +1,7 @@
 import { jkiltroApi } from "@/services/api";
 
+const BASE_URL = "/api/v1/store-manager";
+
 function mapProductoResponseToProducto(productoResponse) {
   if (!productoResponse) {
     return null;
@@ -56,7 +58,7 @@ function mapProductoToRequest(producto) {
 
 const productoService = {
   async getMetadata() {
-    const res = await jkiltroApi.get("/api/v1/products/metadata");
+    const res = await jkiltroApi.get(BASE_URL + "/products/metadata");
     return res.data;
   },
 
@@ -64,50 +66,58 @@ const productoService = {
 
   async create(newProducto) {
     const req = mapProductoToRequest(newProducto);
-    const res = await jkiltroApi.post("/api/v1/products", req);
+    const res = await jkiltroApi.post(BASE_URL + "/products", req);
     return res.data;
   },
 
   async getAll() {
-    const res = await jkiltroApi.get("/api/v1/products");
+    const res = await jkiltroApi.get(BASE_URL + "/products");
     return res.data;
   },
 
   // Catálogo público de la tienda: solo productos activos (no requiere token).
   async getCatalogo() {
-    const res = await jkiltroApi.get("/api/v1/products/active");
+    const res = await jkiltroApi.get(BASE_URL + "/products/active");
     return res.data.map(mapProductoResponseToProducto);
   },
 
   async getById(id) {
-    const res = await jkiltroApi.get(`/api/v1/products/${id}`);
+    const res = await jkiltroApi.get(`${BASE_URL}/products/${id}`);
     return mapProductoResponseToProducto(res.data);
   },
 
   async update(updatedProducto) {
     const req = mapProductoToRequest(updatedProducto);
     const res = await jkiltroApi.put(
-      `/api/v1/products/${updatedProducto.id}`,
+      `${BASE_URL}/products/${updatedProducto.id}`,
       req,
     );
     return res.data;
   },
 
   async delete(id) {
-    await jkiltroApi.delete(`/api/v1/products/${id}`);
+    await jkiltroApi.delete(`${BASE_URL}/products/${id}`);
     return true;
   },
 
   // ---------------------------------------------------------------------------
 
   async getCategories() {
-    const res = await jkiltroApi.get("/api/v1/products/categories");
+    const res = await jkiltroApi.get(`${BASE_URL}/products/categories`);
     return res.data;
   },
 
   async createCategory(newCategoria) {
     const body = mapNewCategoriaToNewCategoriaRequest(newCategoria);
-    const res = await jkiltroApi.post("/api/v1/products/categories", body);
+    const res = await jkiltroApi.post(
+      `${BASE_URL}/products/categories`,
+      body,
+    );
+    return res.data;
+  },
+
+  async validarProducto(id) {
+    const res = await jkiltroApi.get(`${BASE_URL}/validate/product/${id}`);
     return res.data;
   },
 };
