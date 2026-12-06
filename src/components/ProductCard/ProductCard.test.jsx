@@ -66,4 +66,40 @@ describe("ProductCard", () => {
     expect(agregarProducto).toHaveBeenCalledTimes(1);
     expect(agregarProducto).toHaveBeenCalledWith(producto);
   });
+
+  it("deshabilita la compra cuando el producto no tiene stock", () => {
+    const agregarProducto = vi.fn();
+    const productoSinStock = { ...producto, stock: 0 };
+
+    render(
+      <MemoryRouter>
+        <ProductCard
+          producto={productoSinStock}
+          onAgregar={agregarProducto}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getAllByText("Sin stock")).toHaveLength(2);
+
+    const boton = screen.getByRole("button", { name: /sin stock/i });
+
+    expect(boton).toBeDisabled();
+
+    fireEvent.click(boton);
+
+    expect(agregarProducto).not.toHaveBeenCalled();
+  });
+
+  it("mantiene la compra habilitada cuando el stock no está informado", () => {
+    render(
+      <MemoryRouter>
+        <ProductCard producto={producto} onAgregar={vi.fn()} />
+      </MemoryRouter>,
+    );
+
+    expect(
+      screen.getByRole("button", { name: /agregar al carro/i }),
+    ).toBeEnabled();
+  });
 });

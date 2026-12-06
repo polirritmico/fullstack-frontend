@@ -10,6 +10,11 @@
   object-fit: unset;
 }
 
+.producto-card--sin-stock .producto-card__imagen {
+  filter: grayscale(0.66);
+  opacity: 0.5;
+}
+
 .producto-card .btn {
   position: relative;
   z-index: 2;
