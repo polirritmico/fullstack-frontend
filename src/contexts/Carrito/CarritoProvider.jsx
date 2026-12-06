@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "@/contexts/Auth/AuthContext";
-import storeManagerService from "@/services/storeManagerService";
+import productoService from "@/services/productoService";
 import { getApiErrorMessage } from "@/services/utils/apiError";
 import { CarritoContext } from "./CarritoContext";
 import { stockMaximo } from "./stock";
@@ -79,7 +79,7 @@ function EstadoCarrito({ children, claveStorage, conSesion }) {
     let stockActual;
 
     try {
-      const validado = await storeManagerService.validarProducto(producto.id);
+      const validado = await productoService.validarProducto(producto.id);
       stockActual = validado.stock;
 
       if (stockActual < cantidadEnCarrito + cantidad) {
@@ -105,7 +105,7 @@ function EstadoCarrito({ children, claveStorage, conSesion }) {
     const resultados = await Promise.all(
       carrito.map(async (producto) => {
         try {
-          const validado = await storeManagerService.validarProducto(
+          const validado = await productoService.validarProducto(
             producto.id,
           );
 

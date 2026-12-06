@@ -2,11 +2,11 @@ import { useContext } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { act, renderHook } from "@testing-library/react";
 import { AuthContext } from "@/contexts/Auth/AuthContext";
-import storeManagerService from "@/services/storeManagerService";
+import productoService from "@/services/productoService";
 import CarritoProvider from "./CarritoProvider";
 import { CarritoContext } from "./CarritoContext";
 
-vi.mock("@/services/storeManagerService", () => ({
+vi.mock("@/services/productoService", () => ({
   default: { validarProducto: vi.fn() },
 }));
 
@@ -263,12 +263,12 @@ describe("CarritoProvider con sesión iniciada", () => {
 
     await act(() => result.current.agregarProducto(producto));
 
-    expect(storeManagerService.validarProducto).not.toHaveBeenCalled();
+    expect(productoService.validarProducto).not.toHaveBeenCalled();
     expect(result.current.carrito).toEqual([{ ...producto, cantidad: 1 }]);
   });
 
   it("agrega el producto cuando store-manager lo valida", async () => {
-    vi.mocked(storeManagerService.validarProducto).mockResolvedValue({
+    vi.mocked(productoService.validarProducto).mockResolvedValue({
       ...producto,
       stock: 10,
     });
@@ -279,7 +279,7 @@ describe("CarritoProvider con sesión iniciada", () => {
       agregado = await result.current.agregarProducto(producto, 2);
     });
 
-    expect(storeManagerService.validarProducto).toHaveBeenCalledWith(1);
+    expect(productoService.validarProducto).toHaveBeenCalledWith(1);
     expect(agregado).toBe(true);
     expect(result.current.carrito).toEqual([
       { ...producto, stock: 10, cantidad: 2 },
@@ -288,7 +288,7 @@ describe("CarritoProvider con sesión iniciada", () => {
   });
 
   it("actualiza el stock guardado con el informado por store-manager", async () => {
-    vi.mocked(storeManagerService.validarProducto).mockResolvedValue({
+    vi.mocked(productoService.validarProducto).mockResolvedValue({
       ...producto,
       stock: 4,
     });
@@ -306,7 +306,7 @@ describe("CarritoProvider con sesión iniciada", () => {
   });
 
   it("no agrega y avisa cuando la cantidad supera el stock", async () => {
-    vi.mocked(storeManagerService.validarProducto).mockResolvedValue({
+    vi.mocked(productoService.validarProducto).mockResolvedValue({
       ...producto,
       stock: 2,
     });
@@ -321,7 +321,7 @@ describe("CarritoProvider con sesión iniciada", () => {
   });
 
   it("considera lo que ya está en el carrito al comparar con el stock", async () => {
-    vi.mocked(storeManagerService.validarProducto).mockResolvedValue({
+    vi.mocked(productoService.validarProducto).mockResolvedValue({
       ...producto,
       stock: 1,
     });
@@ -340,7 +340,7 @@ describe("CarritoProvider con sesión iniciada", () => {
   });
 
   it("no agrega y muestra el motivo cuando el producto no está disponible", async () => {
-    vi.mocked(storeManagerService.validarProducto).mockRejectedValue({
+    vi.mocked(productoService.validarProducto).mockRejectedValue({
       response: { status: 409, data: "El producto no tiene stock disponible" },
     });
     const { result } = renderCarritoConSesion();
@@ -354,7 +354,7 @@ describe("CarritoProvider con sesión iniciada", () => {
   });
 
   it("limpia el aviso", async () => {
-    vi.mocked(storeManagerService.validarProducto).mockRejectedValue({
+    vi.mocked(productoService.validarProducto).mockRejectedValue({
       response: { status: 404, data: "Producto no encontrado con ID: 1" },
     });
     const { result } = renderCarritoConSesion();
@@ -366,7 +366,7 @@ describe("CarritoProvider con sesión iniciada", () => {
   });
 
   it("validarCarrito no informa problemas cuando todo está disponible", async () => {
-    vi.mocked(storeManagerService.validarProducto).mockResolvedValue({
+    vi.mocked(productoService.validarProducto).mockResolvedValue({
       ...producto,
       stock: 5,
     });
@@ -386,7 +386,7 @@ describe("CarritoProvider con sesión iniciada", () => {
 
   it("validarCarrito informa cada producto con problemas", async () => {
     const pelota = { id: 2, nombre: "Pelota", precio: 4990 };
-    vi.mocked(storeManagerService.validarProducto).mockImplementation((id) =>
+    vi.mocked(productoService.validarProducto).mockImplementation((id) =>
       id === 1
         ? Promise.resolve({ ...producto, stock: 1 })
         : Promise.reject({
