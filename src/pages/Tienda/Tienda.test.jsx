@@ -90,6 +90,28 @@ describe("Tienda", () => {
     expect(productoService.getCatalogo).toHaveBeenCalledTimes(1);
   });
 
+  it("muestra los productos sin stock con la compra deshabilitada", async () => {
+    const productoSinStock = {
+      ...productos[0],
+      id: 99,
+      nombre: "Alimento sin stock",
+      stock: 0,
+    };
+
+    vi.mocked(productoService.getCatalogo).mockResolvedValue([
+      ...productos,
+      productoSinStock,
+    ]);
+
+    mostrarTienda();
+
+    expect(
+      await screen.findByRole("link", { name: productoSinStock.nombre }),
+    ).toBeInTheDocument();
+
+    expect(screen.getByRole("button", { name: "Sin stock" })).toBeDisabled();
+  });
+
   it("carga las categorías del backend en el filtro", async () => {
     mostrarTienda();
 
