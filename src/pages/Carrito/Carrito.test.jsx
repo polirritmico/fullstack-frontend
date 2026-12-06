@@ -3,11 +3,11 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { AuthContext } from "@/contexts/Auth/AuthContext";
 import { CarritoContext } from "@/contexts/Carrito/CarritoContext";
-import compraService from "@/services/compraService";
 import Carrito from "./index";
+import ventaService from "@/services/ventaService";
 
-vi.mock("@/services/compraService", () => ({
-  default: { registrarCompra: vi.fn() },
+vi.mock("@/services/ventaService", () => ({
+  default: { checkout: vi.fn() },
 }));
 
 const producto = {
@@ -84,12 +84,20 @@ describe("Carrito", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Solo queda 1 unidad de Alimento Perro Adulto.",
     );
-    expect(compraService.registrarCompra).not.toHaveBeenCalled();
+    expect(ventaService.checkout).not.toHaveBeenCalled();
     expect(vaciarCarrito).not.toHaveBeenCalled();
   });
 
   it("finaliza la compra cuando el carrito es válido", async () => {
     const vaciarCarrito = vi.fn();
+
+    const testCase = { id: 12 };
+    const expected = {
+      customerId: 7,
+      items: [{ productId: producto.id, quantity: producto.cantidad }],
+    };
+
+    vi.mocked(ventaService.checkout).mockResolvedValue(testCase);
     mostrarCarrito({ vaciarCarrito });
 
     fireEvent.click(screen.getByRole("button", { name: "Finalizar compra" }));
@@ -97,7 +105,7 @@ describe("Carrito", () => {
     expect(
       await screen.findByRole("heading", { name: "Mis compras" }),
     ).toBeInTheDocument();
-    expect(compraService.registrarCompra).toHaveBeenCalledWith(7, [producto]);
+    expect(ventaService.checkout).toHaveBeenCalledWith(expected);
     expect(vaciarCarrito).toHaveBeenCalled();
   });
 });

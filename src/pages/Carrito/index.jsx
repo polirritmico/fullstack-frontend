@@ -3,7 +3,8 @@ import { Link, useNavigate } from "react-router";
 import { CarritoContext } from "@/contexts/Carrito/CarritoContext";
 import { alcanzoStock } from "@/contexts/Carrito/stock";
 import { useAuth } from "@/contexts/Auth/AuthContext";
-import compraService from "@/services/compraService";
+import ventaService from "@/services/ventaService";
+import { getApiErrorMessage } from "@/services/utils/apiError";
 
 function Carrito() {
   const {
@@ -19,6 +20,7 @@ function Carrito() {
 
   const [error, setError] = useState("");
   const [validando, setValidando] = useState(false);
+  const [enviando, setEnviando] = useState(false);
 
   const subtotal = carrito.reduce(
     (suma, producto) => suma + producto.precio * producto.cantidad,
@@ -59,15 +61,30 @@ function Carrito() {
       return;
     }
 
+    const items = carrito.map((producto) => ({
+      productId: producto.id,
+      quantity: producto.cantidad,
+    }));
+
+    setEnviando(true);
+
     try {
-      compraService.registrarCompra(user.id, carrito);
+      await ventaService.checkout({ customerId: user.id, items });
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "No se pudo guardar la compra. Inténtalo nuevamente.",
-      );
+      if (err.response?.status === 409) {
+        const nuevosProblemas = await validarCarrito();
+
+        setError(
+          nuevosProblemas.length > 0
+            ? `No se pudo finalizar la compra. ${nuevosProblemas.join(" ")} Ajusta tu carrito e inténtalo nuevamente.`
+            : getApiErrorMessage(err),
+        );
+      } else {
+        setError(getApiErrorMessage(err));
+      }
       return;
+    } finally {
+      setEnviando(false);
     }
 
     vaciarCarrito();
@@ -219,19 +236,24 @@ function Carrito() {
               <button
                 className="btn btn-primary w-100 mt-4"
                 type="button"
-                disabled={carrito.length === 0 || validando}
+                disabled={carrito.length === 0 || validando || enviando}
                 onClick={finalizarCompra}
               >
-                {validando ? "Validando productos..." : "Finalizar compra"}
+                {enviando
+                  ? "Procesando compra..."
+                  : validando
+                    ? "Validando productos…"
+                    : "Finalizar compra"}
               </button>
 
               <p className="small text-body-secondary mt-3 mb-0">
-                Compra simulada: se guardará un pedido en este navegador. No se
-                realizará ningún cobro.
+                El monto de la compra se calcula al confirmar el pedido.
               </p>
 
               <p className="small text-body-secondary mt-3 mb-0">
-                Despacho gratis desde $30.000.
+                Despacho gratis desde $30.000. El valor del despacho es
+                referencial y no se registra en el pedido. Su valor real se
+                muestra al momento previo a realizar pago.
               </p>
             </div>
           </div>
